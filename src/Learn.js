@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { v4 as uuidv4 } from 'uuid'
+import {streamText} from 'hono/streaming'
 
 let videos = []
 
@@ -18,6 +19,17 @@ app.post('/videos', async (c) => {
     }
     videos.push(newVideo)
     return c.json(newVideo)
+})
+
+//read all videos using stream 
+//here we are using streamtext to send the video data in chunks to the client. The streamtext function takes a callback that receives a stream object, which we can use to write data to the response. In this example, we are simulating a delay of 1 second between each video to demonstrate streaming.
+app.get('/videos', (c) => {
+    return streamText(c, async (stream) => {
+        for (const video of videos) {
+            await stream.write(JSON.stringify(video))
+            await stream.sleep(1000) // Simulate a delay for demonstration purposes
+        }
+    });
 })
 
 export default app;
