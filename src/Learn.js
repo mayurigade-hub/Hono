@@ -42,4 +42,15 @@ app.get('/videos/:id', (c) => {
     return c.json(video)
 });
 
+app.put('/videos/:id', async (c) => {
+    const { id } = c.req.param()
+    const videoIndex = videos.findIndex((v) => v.id === id)
+    if (videoIndex === -1) {
+        return c.json({ error: 'Video not found' }, 404)
+    }
+    const { title, description } = await c.req.json()
+    videos[videoIndex] = { ...videos[videoIndex], title, description }
+    return c.json(videos[videoIndex])
+});
+
 export default app;
