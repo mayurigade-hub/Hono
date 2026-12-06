@@ -32,4 +32,14 @@ app.get('/videos', (c) => {
     });
 })
 
+//advanced CRUD operations for videos
+app.get('/videos/:id', (c) => {
+    const { id } = c.req.param()
+    const video = videos.find((v) => v.id === id)
+    if (!video) {
+        return c.json({ error: 'Video not found' }, 404)
+    }
+    return c.json(video)
+});
+
 export default app;
