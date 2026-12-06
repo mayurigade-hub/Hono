@@ -59,4 +59,11 @@ app.delete('/videos/:id', (c) => {
     return c.json({ message: 'Video deleted successfully' })
 });
 
+//delete all videos
+app.delete('/videos', (c) => {
+    videos = []
+    return c.json({ message: 'All videos deleted successfully' })
+});
+
+
 export default app;
