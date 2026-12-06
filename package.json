@@ -7,7 +7,8 @@
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
-    "hono": "^4.13.16"
+    "hono": "^4.13.16",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "wrangler": "^4.110.0"
