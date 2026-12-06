@@ -53,4 +53,10 @@ app.put('/videos/:id', async (c) => {
     return c.json(videos[videoIndex])
 });
 
+app.delete('/videos/:id', (c) => {
+    const { id } = c.req.param()
+    videos = videos.filter((v) => v.id !== id)
+    return c.json({ message: 'Video deleted successfully' })
+});
+
 export default app;
